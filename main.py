@@ -1,15 +1,28 @@
+import argparse
 from fetcher import fetch_jobs
 from database import init_db, save_jobs, search_jobs
 
+def parse_args():
+    """Parses command-line arguments."""
+    parser = argparse.ArgumentParser(description="Monitor and search tech job offers.")
+    parser.add_argument(
+        "keyword",
+        nargs="?",
+        default="python",
+        help="Keyword to filter job titles (default: python)"
+    )
+    return parser.parse_args()
+
 def main():
+    args = parse_args()
+
     init_db()
     jobs = fetch_jobs()
     new_jobs = save_jobs(jobs)
     print(f"Fetched {len(jobs)} jobs. Saved {new_jobs} new jobs.\n")
 
-    keyword = "python"  # Try "engineer" or "developer" if 0 results
-    matches = search_jobs(keyword)
-    print(f"Found {len(matches)} jobs matching '{keyword}':")
+    matches = search_jobs(args.keyword)
+    print(f"Found {len(matches)} jobs matching '{args.keyword}':")
     for title, company, location, url in matches:
         print(f"- {title} | {company} ({location})\n  {url}")
 
