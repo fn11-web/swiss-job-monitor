@@ -1,11 +1,11 @@
 from fetcher import fetch_jobs
+from database import init_db, save_jobs
 
 def main():
+    init_db()
     jobs = fetch_jobs()
-    print(f"Found {len(jobs)} job offers. Here are the first 5:\n")
-
-    for job in jobs[:5]:
-        print(f"- {job['title']} | {job['company_name']} ({job['location']})")
+    new_jobs = save_jobs(jobs)
+    print(f"Fetched {len(jobs)} jobs. Saved {new_jobs} new jobs to database.")
 
 if __name__ == "__main__":
     main()
