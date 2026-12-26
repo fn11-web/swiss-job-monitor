@@ -1,12 +1,11 @@
-import requests
+from fetcher import fetch_jobs
 
-URL = "https://www.arbeitnow.com/api/job-board-api"
+def main():
+    jobs = fetch_jobs()
+    print(f"Found {len(jobs)} job offers. Here are the first 5:\n")
 
-response = requests.get(URL, timeout=10)
-response.raise_for_status()  # Raise an error for bad responses
+    for job in jobs[:5]:
+        print(f"- {job['title']} | {job['company_name']} ({job['location']})")
 
-jobs = response.json().get("data")
-print(f"Trovate {len(jobs)} offerte di lavoro. Ecco le prime 5:\n")
-
-for job in jobs[:5]:
-    print(f"- {job['title']} | {job['company_name']} ({job['location']})")
+if __name__ == "__main__":
+    main()
