@@ -35,13 +35,21 @@ def save_jobs(jobs: list[dict]) -> int:
                 new_count += 1
     return new_count
 
-def search_jobs(keyword: str) -> list[tuple]:
-    """Searches jobs in the database matching a keyword in the title."""
+def search_jobs(keyword: str, locations: list[str] | None = None) -> list[tuple]:
+    """Searches jobs matching a keyword in the title and optional locations."""
+    query = """
+        SELECT title, company, location, url
+        FROM jobs
+        WHERE LOWER(title) LIKE ?
+    """
+    params = [f"%{keyword.lower()}%"]
+
+    if locations:
+        loc_clauses = " OR ".join(["LOWER(location) LIKE ?" for _ in locations])
+        query += f" AND ({loc_clauses})"
+        params.extend([f"%{loc.lower()}%" for loc in locations])
+
     with sqlite3.connect(DB_NAME) as conn:
         cursor = conn.cursor()
-        cursor.execute("""
-            SELECT title, company, location, url
-            FROM jobs
-            WHERE LOWER(title) LIKE ?
-        """, (f"%{keyword.lower()}%",))
+        cursor.execute(query, params)
         return cursor.fetchall()

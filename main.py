@@ -11,6 +11,12 @@ def parse_args():
         default="python",
         help="Keyword to filter job titles (default: python)"
     )
+    parser.add_argument(
+        "-l", "--location",
+        nargs="+",
+        default=None,
+        help="One or more location filters (e.g., -l berlin dublin zurich)"
+    )
     return parser.parse_args()
 
 def main():
@@ -21,8 +27,10 @@ def main():
     new_jobs = save_jobs(jobs)
     print(f"Fetched {len(jobs)} jobs. Saved {new_jobs} new jobs.\n")
 
-    matches = search_jobs(args.keyword)
-    print(f"Found {len(matches)} jobs matching '{args.keyword}':")
+    matches = search_jobs(args.keyword, args.location)
+    loc_text = f" in {', '.join(args.location)}" if args.location else ""
+    print(f"Found {len(matches)} jobs matching '{args.keyword}'{loc_text}:")
+
     for title, company, location, url in matches:
         print(f"- {title} | {company} ({location})\n  {url}")
 
