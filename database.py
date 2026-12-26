@@ -34,3 +34,14 @@ def save_jobs(jobs: list[dict]) -> int:
             if cursor.rowcount > 0:
                 new_count += 1
     return new_count
+
+def search_jobs(keyword: str) -> list[tuple]:
+    """Searches jobs in the database matching a keyword in the title."""
+    with sqlite3.connect(DB_NAME) as conn:
+        cursor = conn.cursor()
+        cursor.execute("""
+            SELECT title, company, location, url
+            FROM jobs
+            WHERE LOWER(title) LIKE ?
+        """, (f"%{keyword.lower()}%",))
+        return cursor.fetchall()
