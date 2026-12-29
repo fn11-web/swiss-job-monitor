@@ -3,7 +3,7 @@ name: Daily Swiss Job Monitor
 on:
   schedule:
     # Runs every day at 07:00 UTC (08:00 CET / 09:00 CEST)
-    - cron: "0 7 * * *"
+    - cron: "5 17 * * *"
   workflow_dispatch: # Allows manual trigger from GitHub UI
 
 jobs:
